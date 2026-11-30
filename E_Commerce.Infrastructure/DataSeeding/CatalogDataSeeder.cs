@@ -22,7 +22,7 @@ namespace E_Commerce.Infrastructure.DataSeeding
                 if (pendingMigration.Any())
                     await dbContext.Database.MigrateAsync(ct);
 
-                var seedRoot = Path.Combine(AppContext.BaseDirectory, "SeedData");
+                var seedRoot = Path.Combine(AppContext.BaseDirectory, "seedData");
 
                 await seedDataIfEmpty<ProductBrand, int>(seedRoot, "brands.json", ct);
                 await seedDataIfEmpty<ProductType, int>(seedRoot, "types.json", ct);
