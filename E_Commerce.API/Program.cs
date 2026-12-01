@@ -1,5 +1,6 @@
 using E_Commerce.API.Extensions;
-using E_Commerce.Domain.Contracts;
+using E_Commerce.Application;
+using Microsoft.OpenApi;
 using E_Commerce.Infrastructure;
 namespace E_Commerce.API
 {
@@ -13,8 +14,11 @@ namespace E_Commerce.API
 
             builder.Services.AddControllers();
             builder.Services.AddInfrastructureServices(builder.Configuration);
+            builder.Services.AddApplicationServices();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-            builder.Services.AddOpenApi();
+            //builder.Services.AddOpenApi();
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
             
@@ -24,7 +28,10 @@ namespace E_Commerce.API
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
-                app.MapOpenApi();
+                app.UseSwagger();
+                app.UseSwaggerUI();
+
+                //app.MapOpenApi();
             }
 
             app.UseHttpsRedirection();
