@@ -35,7 +35,7 @@ namespace E_Commerce.API.Controllers
         protected static ObjectResult ToProblem(IReadOnlyList<Error> errors)
         {
             var firstError = errors[0];
-            var statusCode = firstError.Type switch
+            var statusCode = firstError.ErrorType switch
             {
                 ErrorType.Validation => StatusCodes.Status400BadRequest,
                 ErrorType.NotFound => StatusCodes.Status404NotFound,

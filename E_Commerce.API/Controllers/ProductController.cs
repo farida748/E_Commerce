@@ -24,6 +24,7 @@ namespace E_Commerce.API.Controllers
         }
 
         [HttpGet("{id}")]
+        [ProducesResponseType(typeof(ProblemDetails),StatusCodes.Status404NotFound)]
         public async Task<ActionResult<ProductDto>> GetProduct(int id, CancellationToken ct)
         {
             var product = await _productService.GetProductByIdAsync(id, ct);

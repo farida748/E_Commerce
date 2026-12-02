@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace E_Commerce.Application.Common
 {
     
 
-    public sealed record Error(string Code, string Description, ErrorType Type = ErrorType.Failure)
+    public sealed record Error(string Code, string Description, ErrorType ErrorType = ErrorType.Failure)
     {
         public static Error Failure(string code ="General.Failure", string description="An error occurred.")
             => new(code, description, ErrorType.Failure);
@@ -29,7 +30,7 @@ namespace E_Commerce.Application.Common
         public static Error InvalidCredentials(string code ="General.InvalidCredentials", string description="The provided credentials are invalid.")
             => new(code, description, ErrorType.InvalidCredentials);
     }
-
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum ErrorType
     {
         Failure = 0,
