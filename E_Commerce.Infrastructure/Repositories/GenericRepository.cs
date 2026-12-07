@@ -14,6 +14,10 @@ namespace E_Commerce.Infrastructure.Repositories
     {
         public void Add(TEntity entity) => dbContext.Set<TEntity>().Add(entity);
 
+        public async Task<int> CountAsync(ISpecifications<TEntity, TKey> specifications, CancellationToken ct = default)
+        {
+           return await SpecificationEvaluator.GetQuery(dbContext.Set<TEntity>().AsQueryable(), specifications).CountAsync(ct);
+        }
 
         public async Task<IReadOnlyList<TEntity>> GetAllAsync(CancellationToken ct = default)
         {
